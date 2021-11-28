@@ -33,3 +33,40 @@ I can only test the Index. I'll need help to get it to work with other headsets.
 3) The next two buttons are used to undress characters. It uses the `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports some of builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
 
 4) When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`.
+
+
+## Character settings
+In the Plugin UI, each Person atom in the scene will have its own tab at the top. There is also a `Camera` tab (a pseudo person used by Cue when nothing is possessed), as well as `Misc` and and `Unity` (for debugging).
+
+For each Person tab, there's a `Settings` sub tab. It contains three options:
+1) Personality
+2) Voice pitch
+3) Traits (unused for now)
+
+These settings are remembered between reloads. They're stored in a hidden atom named `cue!config`, which can be safely deleted from the scene if it causes Cue to fail while loading.
+
+
+## Features
+
+### Moods
+Characters can be excited, angry or tired. Interacting with them will change the various moods depending on their personality. The character's current mood will affect their facial expressions. The various sliders in the `AI/Mood` tab can be used to experiment.
+
+### Excitement
+A system that raises the excited mood depending on the interaction. Excitement can rise when a character is being touched or when the various animations are running. The `AI/Excitement` tab has a technical view of what's currently affecting excitement.
+
+### Body temperature
+Body temperature will rise along with excitement. Cue takes over several parameters to control the character's appearance:
+1) `Skin Color` in `Skin Materials 1`.
+2) `Gloss` in `Skin Materials 2`.
+3) `Style Rigidity Rolloff` and `Style Cling` for all hair items.
+
+The `Body/State` tab has a slider to change the body temperature to see its effects.
+
+### Gaze
+Characters will look at each other or at body parts, depending on what's going on in the scene. Their personality can make it so they will avoid looking at certain things. The `AI/Gaze` tab has more information about what the character is looking at, as well as some debugging options. The `Dump` tab has a `Gaze` button that shows more technical information.
+
+### Hand linking
+Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It cannot be turned off for now.
+
+It can also make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
+
