@@ -1,5 +1,5 @@
 ## Getting started
-1) On each person in the scene, load the plugin preset `via5.Cue.1/via5-cue-support`.
+1) On each person in the scene, load the **plugin preset** `via5-cue-support` from `via5.Cue.1`.
 2) Pick _one_ person in the scene and add the Cue plugin from `via5.Cue.1/Cue.cslist`.
 3) The Cue plugin must only be added once in a scene.
 4) If Person atoms are added, removed or renamed, Cue must be reloaded.
