@@ -29,7 +29,7 @@ I can only test the Index. I'll need help to get it to work with other headsets.
 
 2) The `Strapon` option is available on females. It uses the builtin objects in VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for animations.
 
-3) The next two buttons are used to undress characters. It uses the `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports some of builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
+3) The next two buttons are used to undress characters. It uses the `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports a few builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
 
 4) When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`.
 
