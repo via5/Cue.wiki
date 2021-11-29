@@ -13,10 +13,9 @@ A HUD will appear on top of the screen. It's always on top and can get in the wa
 The menu is designed to be used with one hand. 
 
 1) Touching the A or B button with the thumb will show the menu on the hand (don't press the button).
-2) While the menu is visible, press the trigger button with the index finger and hold it halfway down.
-3) As long as the trigger button is pressed halfway, the menu will stay visible.
-4) Use the joystick to navigate the menu. Left/right changes the selected person, up/down changes the selected item in the menu.
-5) Press the trigger fully to activate the selected item in the menu.
+2) While the menu is visible, pressing the trigger button with the index finger and holding it halfway down will keep the menu open. As long as the trigger button is pressed halfway, the menu will stay visible.
+4) The joystick can then be used to navigate the menu. Left/right changes the selected character, up/down changes the selected option in the menu.
+5) Pressing the trigger fully will activate the selected option in the menu.
 
 ### Other VR headsets
 I can only test the Index. I'll need help to get it to work with other headsets.
@@ -24,11 +23,11 @@ I can only test the Index. I'll need help to get it to work with other headsets.
 ### Menu
 1) The `Hand`, `Mouth` and `Thrust` options will try to find the closest target that makes sense. These options may not activate after clicking them if Cue cannot find a good target. Body parts must be aligned and set up correctly for the proper animation to play, Cue won't move them by itself.
 
-   `Thrust` on females will always start, but works better when in contact any body part of another person. `Thrust` on males won't start at all if body parts are not in contact.
+   `Thrust` on females will always start, but works better when in contact with any body part of another character. `Thrust` on males won't start at all if body parts are not in contact.
 
-   The `Mouth` option is not used for kissing. Cue will randomly start the kissing animation between two persons when they're close enough. The `Can kiss` option can be disabled on a person to make sure they never kiss.
+   The `Mouth` option is not used for kissing. Cue will randomly start the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss.
 
-2) The `Strapon` option is available on females. It uses the builtin objects but also supports AmineKunai's clothing item. While the option is active, Cue will treat the person as male.
+2) The `Strapon` option is available on females. It uses the builtin objects in VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for animations.
 
 3) The next two buttons are used to undress characters. It uses the `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports some of builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
 
@@ -36,7 +35,7 @@ I can only test the Index. I'll need help to get it to work with other headsets.
 
 
 ## Character settings
-In the Plugin UI, each Person atom in the scene will have its own tab at the top. There is also a `Camera` tab (a pseudo person used by Cue when nothing is possessed), as well as `Misc` and and `Unity` (for debugging).
+In the Plugin UI, each Person atom in the scene will have its own tab at the top. There is also a `Camera` tab (a pseudo character used by Cue when nothing is possessed), as well as `Misc` and and `Unity` (for debugging).
 
 For each Person tab, there's a `Settings` sub tab. It contains three options:
 1) Personality
@@ -45,6 +44,11 @@ For each Person tab, there's a `Settings` sub tab. It contains three options:
 
 These settings are remembered between reloads. They're stored in a hidden atom named `cue!config`, which can be safely deleted from the scene if it causes Cue to fail while loading.
 
+There are currently four personalities:
+1) Standard: a happy, vanilla character.
+2) Tsundere: a character who initially doesn't like the player, but eventually warms up as excitement goes up.
+3) Quirky: like standard, but with some different facial expressions.
+4) Shy: like standard, but with less smiling.
 
 ## Features
 
@@ -52,7 +56,7 @@ These settings are remembered between reloads. They're stored in a hidden atom n
 Characters can be excited, angry or tired. Interacting with them will change the various moods depending on their personality. The character's current mood will affect their facial expressions. The various sliders in the `AI/Mood` tab can be used to experiment.
 
 ### Excitement
-A system that raises the excited mood depending on the interaction. Excitement can rise when a character is being touched or when the various animations are running. The `AI/Excitement` tab has a technical view of what's currently affecting excitement.
+A system that raises the excited mood depending on the interaction. Excitement can rise when a character is being touched, when the various animations are running or when other characters are being excited. The `AI/Excitement` tab has a technical view of what's currently affecting excitement for this character.
 
 ### Body temperature
 Body temperature will rise along with excitement. Cue takes over several parameters to control the character's appearance:
