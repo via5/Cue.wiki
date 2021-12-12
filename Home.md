@@ -81,4 +81,3 @@ Cue is released under [Creative Commons Zero](https://creativecommons.org/share-
 
 Several excellent plugins are bundled for convenience. Many thanks to these creators.
 - [Silver Kiss](https://hub.virtamate.com/resources/silver-kiss.4264/), [Silver HJ](https://hub.virtamate.com/resources/silver-hj.3435/) and [SilverBJ](https://hub.virtamate.com/resources/silverbj.9683/) are originally from [ClockwiseSilver](https://hub.virtamate.com/members/clockwisesilver.5270/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa). I have modified them slightly for performance and added more parameters for integration.
-- [Life 13](https://hub.virtamate.com/resources/life.165/) from [MacGruber](https://hub.virtamate.com/members/macgruber.12/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa).
