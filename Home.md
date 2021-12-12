@@ -10,6 +10,7 @@
 A HUD will appear on top of the screen. It's always on top and can get in the way. Disabling Cue will hide it.
 
 ### In VR
+<a href="https://user-images.githubusercontent.com/65577279/145715014-a7226659-530a-4cbd-8ab4-3015933eacc5.png"><img src="https://user-images.githubusercontent.com/65577279/145715014-a7226659-530a-4cbd-8ab4-3015933eacc5.png" width="200" align="right"></a>
 The menu is designed to be used with one hand.
 
 1) Switch to Play mode. The menu will not appear in Edit mode.
@@ -33,6 +34,8 @@ The menu is designed to be used with one hand.
 
 
 ## Character settings
+<a href="https://user-images.githubusercontent.com/65577279/145715093-c5d80dc6-9e01-47f3-9301-67951ec32915.png"><img src="https://user-images.githubusercontent.com/65577279/145715093-c5d80dc6-9e01-47f3-9301-67951ec32915.png" width="200" align="right"></a>
+
 In the Plugin UI, each Person atom in the scene will have its own tab at the top. There is also a `Camera` tab (a pseudo character used by Cue when nothing is possessed), as well as `Misc` and and `Unity` (for debugging).
 
 For each Person tab, there's a `Settings` sub tab. It contains three options:
