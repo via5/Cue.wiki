@@ -1,3 +1,6 @@
+## Dependencies
+1) [MacGruber's Life 13](https://hub.virtamate.com/resources/life.165/).
+
 ## Getting started
 1) On each person in the scene, load the **plugin preset** `via5-cue-support` from `via5.Cue.1`.
 2) Pick _one_ person in the scene and add the Cue plugin from `via5.Cue.1/Cue.cslist`.
@@ -79,5 +82,4 @@ It can also make it impossible to grab the hand again in Play Mode because VaM p
 ## Licences
 Cue is released under [Creative Commons Zero](https://creativecommons.org/share-your-work/public-domain/cc0). This project is in the public domain.
 
-Several excellent plugins are bundled for convenience. Many thanks to these creators.
-- [Silver Kiss](https://hub.virtamate.com/resources/silver-kiss.4264/), [Silver HJ](https://hub.virtamate.com/resources/silver-hj.3435/) and [SilverBJ](https://hub.virtamate.com/resources/silverbj.9683/) are originally from [ClockwiseSilver](https://hub.virtamate.com/members/clockwisesilver.5270/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa). I have modified them slightly for performance and added more parameters for integration.
+[Silver Kiss](https://hub.virtamate.com/resources/silver-kiss.4264/), [Silver HJ](https://hub.virtamate.com/resources/silver-hj.3435/) and [SilverBJ](https://hub.virtamate.com/resources/silverbj.9683/) are originally from [ClockwiseSilver](https://hub.virtamate.com/members/clockwisesilver.5270/). They are released under [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa), with permission. I have modified them slightly for performance and added more parameters for integration. 
