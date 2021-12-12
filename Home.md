@@ -80,5 +80,5 @@ It can also make it impossible to grab the hand again in Play Mode because VaM p
 Cue is released under [Creative Commons Zero](https://creativecommons.org/share-your-work/public-domain/cc0). This project is in the public domain.
 
 Several excellent plugins are bundled for convenience. Many thanks to these creators.
-- [Silver Kiss](https://hub.virtamate.com/resources/silver-kiss.4264/), [Silver HJ](https://hub.virtamate.com/resources/silver-hj.3435/) and [SilverBJ](https://hub.virtamate.com/resources/silverbj.9683/) from [ClockwiseSilver](https://hub.virtamate.com/members/clockwisesilver.5270/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa).
+- [Silver Kiss](https://hub.virtamate.com/resources/silver-kiss.4264/), [Silver HJ](https://hub.virtamate.com/resources/silver-hj.3435/) and [SilverBJ](https://hub.virtamate.com/resources/silverbj.9683/) are originally from [ClockwiseSilver](https://hub.virtamate.com/members/clockwisesilver.5270/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa). I have modified them slightly for performance and added more parameters for integration.
 - [Life 13](https://hub.virtamate.com/resources/life.165/) from [MacGruber](https://hub.virtamate.com/members/macgruber.12/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa).
