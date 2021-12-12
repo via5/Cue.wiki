@@ -9,16 +9,14 @@
 ### On desktop
 A HUD will appear on top of the screen. It's always on top and can get in the way. Disabling Cue will hide it.
 
-### Valve Index
-The menu is designed to be used with one hand. 
+### In VR
+The menu is designed to be used with one hand.
 
-1) Touching the A or B button with the thumb will show the menu on the hand (don't press the button).
-2) While the menu is visible, pressing the trigger button with the index finger and holding it halfway down will keep the menu open. As long as the trigger button is pressed halfway, the menu will stay visible.
+1) Switch to Play mode. The menu will not appear in Edit mode.
+2) Touch any of the A/B/Y/Z buttons to show the menu on the hand. Don't press the button.
+3) While the menu is visible, press the trigger button and hold it halfway down to pin the menu open. As long as the trigger button is pressed halfway, the menu will stay visible.
 4) The joystick can then be used to navigate the menu. Left/right changes the selected character, up/down changes the selected option in the menu.
 5) Pressing the trigger fully will activate the selected option in the menu.
-
-### Other VR headsets
-I can only test the Index. I'll need help to get it to work with other headsets.
 
 ### Menu
 1) The `Hand`, `Mouth` and `Thrust` options will try to find the closest target that makes sense. These options may not activate after clicking them if Cue cannot find a good target. Body parts must be aligned and set up correctly for the proper animation to play, Cue won't move them by itself.
@@ -27,11 +25,11 @@ I can only test the Index. I'll need help to get it to work with other headsets.
 
    The `Mouth` option is not used for kissing. Cue will randomly start the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss.
 
-2) The `Strapon` option is available on females. It uses the builtin objects in VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for animations.
+2) The `Strapon` option is available on females. It uses the builtin objects in VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations.
 
-3) The next two buttons are used to undress characters. It uses the `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports a few builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
+3) The next two buttons are used to undress characters. It uses the included `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports a few builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
 
-4) When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`.
+4) When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`. Make sure the option is _unchecked_ if the player is involved in animations.
 
 
 ## Character settings
@@ -44,11 +42,12 @@ For each Person tab, there's a `Settings` sub tab. It contains three options:
 
 These settings are remembered between reloads. They're stored in a hidden atom named `cue!config`, which can be safely deleted from the scene if it causes Cue to fail while loading.
 
-There are currently four personalities:
+There are currently five personalities:
 1) Standard: a happy, vanilla character.
 2) Tsundere: a character who initially doesn't like the player, but eventually warms up as excitement goes up.
 3) Quirky: like standard, but with some different facial expressions.
 4) Shy: like standard, but with less smiling.
+5) Bored: a mostly unresponsive character who doesn't care much about what's happening.
 
 ## Features
 
@@ -73,4 +72,3 @@ Characters will look at each other or at body parts, depending on what's going o
 Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It cannot be turned off for now.
 
 It can also make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
-
