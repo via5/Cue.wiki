@@ -75,3 +75,10 @@ Characters will look at each other or at body parts, depending on what's going o
 Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It cannot be turned off for now.
 
 It can also make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
+
+## Licences
+Cue is released under [Creative Commons Zero](https://creativecommons.org/share-your-work/public-domain/cc0). This project is in the public domain.
+
+Several excellent plugins are bundled for convenience. Many thanks to these creators.
+- [Silver Kiss](https://hub.virtamate.com/resources/silver-kiss.4264/), [Silver HJ](https://hub.virtamate.com/resources/silver-hj.3435/) and [SilverBJ](https://hub.virtamate.com/resources/silverbj.9683/) from [ClockwiseSilver](https://hub.virtamate.com/members/clockwisesilver.5270/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa).
+- [Life 13](https://hub.virtamate.com/resources/life.165/) from [MacGruber](https://hub.virtamate.com/members/macgruber.12/), [CC-BY-SA](https://creativecommons.org/use-remix/cc-licenses/#by-sa).
