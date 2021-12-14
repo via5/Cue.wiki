@@ -22,31 +22,57 @@ The menu is designed to be used with one hand.
 4) The joystick can then be used to navigate the menu. Left/right changes the selected character, up/down changes the selected option in the menu.
 5) Pressing the trigger fully will activate the selected option in the menu.
 
-### Menu
-1) The `Hand`, `Mouth` and `Thrust` options will try to find the closest target that makes sense. These options may not activate after clicking them if Cue cannot find a good target. Body parts must be aligned and set up correctly for the proper animation to play, Cue won't move them by itself.
 
-   `Thrust` on females will always start, but works better when in contact with any body part of another character. `Thrust` on males won't start at all if body parts are not in contact.
+## Features
 
-   The `Mouth` option is not used for kissing. Cue will randomly start the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss.
+### Actions
+Some of these actions will try to find the closest target that makes sense. These options may not activate after clicking them if Cue cannot find a good target. Body parts must be aligned and set up correctly for the proper animation to play, **Cue won't move them by itself.**
 
-2) The `Strapon` option is available on females. It uses the builtin objects in VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations.
+1) `Hand`: Can be activated when either of the character's hands are close to genitals, including their own. The animation will change depending on whether the target is male or female.
 
-3) The next two buttons are used to undress characters. It uses the included `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports a few builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
+2) `Mouth`: Can be activated when the character's head is close to male genitals. This is not used for kissing, see `Can kiss` below.
 
-4) When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`. Make sure the option is _unchecked_ if the player is involved in animations.
+3) `Thrust`: The behaviour depends on whether the character is male or female and if there's some body part close to their genitals. In general, females can always activate this option, but males will only allow it during penetration. Will play either a frottage or thrust animation.
+
+4) `Can kiss`: Cue will randomly start and stop the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss. Useful for positioning heads close without having them kiss.
+
+5) `Strapon`: Available for females. It uses the builtin object from VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations.
+
+6) The next two buttons are used to undress characters. It uses the included `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports a few builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
+
+7) `Move player`: When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`. Make sure the option is _unchecked_ if the player is involved in animations.
+
+### Moods
+Characters can be excited, angry or tired. Interacting with them will change the various moods depending on their personality. The character's current mood will affect their facial expressions.
+
+### Excitement
+Cue has a complex system to raise or lower the excited mood depending on interactions. Excitement can rise when a character is being touched, when the various animations are running or when other characters are being excited. When excitement reaches its maximum, a climax animation is played and the tired mood temporarily increases.
+
+### Body temperature
+Body temperature will rise along with excitement. Cue takes over several parameters to control the character's appearance:
+
+1) `Skin Color` in `Skin Materials 1`.
+2) `Gloss` in `Skin Materials 2`.
+3) `Style Rigidity Rolloff` and `Style Cling` for all hair items.
+
+These can be turned off in the options. They don't always work well with some skin colours and hair items.
+
+### Gaze
+Characters will look at each other or at body parts, depending on what's going on in the scene. Their personality can make it so they will avoid looking at certain things. Grabbing a character's head will make it look at the player, which might anger them depending on their personality.
+
+### Hand linking
+Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It can be turned off in the options.
+
+When a hand is linked to a bod part, it can make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
 
 
 ## Character settings
-<a href="https://user-images.githubusercontent.com/65577279/145715093-c5d80dc6-9e01-47f3-9301-67951ec32915.png"><img src="https://user-images.githubusercontent.com/65577279/145715093-c5d80dc6-9e01-47f3-9301-67951ec32915.png" width="200" align="right"></a>
+<a href="https://user-images.githubusercontent.com/65577279/146070032-473bdfff-63e0-4916-b420-44120c4b46a5.png"><img src="https://user-images.githubusercontent.com/65577279/146070032-473bdfff-63e0-4916-b420-44120c4b46a5.png" width="200" align="right"></a>
 
-In the Plugin UI, each Person atom in the scene will have its own tab at the top. There is also a `Camera` tab (a pseudo character used by Cue when nothing is possessed), as well as `Misc` and and `Unity` (for debugging).
-
-For each Person tab, there's a `Settings` sub tab. It contains three options:
+In the Plugin UI, each Person atom in the scene will have its own tab at the top. These settings are remembered between reloads. It contains three options:
 1) Personality
 2) Voice pitch
 3) Traits (unused for now)
-
-These settings are remembered between reloads. They're stored in a hidden atom named `cue!config`, which can be safely deleted from the scene if it causes Cue to fail while loading.
 
 There are currently five personalities:
 1) Standard: a happy, vanilla character.
@@ -55,29 +81,6 @@ There are currently five personalities:
 4) Shy: like standard, but with less smiling.
 5) Bored: a mostly unresponsive character who doesn't care much about what's happening.
 
-## Features
-
-### Moods
-Characters can be excited, angry or tired. Interacting with them will change the various moods depending on their personality. The character's current mood will affect their facial expressions. The various sliders in the `AI/Mood` tab can be used to experiment.
-
-### Excitement
-A system that raises the excited mood depending on the interaction. Excitement can rise when a character is being touched, when the various animations are running or when other characters are being excited. The `AI/Excitement` tab has a technical view of what's currently affecting excitement for this character.
-
-### Body temperature
-Body temperature will rise along with excitement. Cue takes over several parameters to control the character's appearance:
-1) `Skin Color` in `Skin Materials 1`.
-2) `Gloss` in `Skin Materials 2`.
-3) `Style Rigidity Rolloff` and `Style Cling` for all hair items.
-
-The `Body/State` tab has a slider to change the body temperature to see its effects.
-
-### Gaze
-Characters will look at each other or at body parts, depending on what's going on in the scene. Their personality can make it so they will avoid looking at certain things. The `AI/Gaze` tab has more information about what the character is looking at, as well as some debugging options. The `Dump` tab has a `Gaze` button that shows more technical information.
-
-### Hand linking
-Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It cannot be turned off for now.
-
-It can also make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
 
 ## Licences
 Cue is released under [Creative Commons Zero](https://creativecommons.org/share-your-work/public-domain/cc0). This project is in the public domain.
