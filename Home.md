@@ -25,16 +25,16 @@ The menu is designed to be used with one hand.
 
 ## Features
 
-### Actions
+### Menu actions
 Some of these actions will try to find the closest target that makes sense. These options may not activate after clicking them if Cue cannot find a good target. Body parts must be aligned and set up correctly for the proper animation to play, **Cue won't move them by itself.**
 
-1) `Hand`: Can be activated when either of the character's hands are close to genitals, including their own. The animation will change depending on whether the target is male or female.
+1) `Hand`: Can be activated when either of the character's hands are close to genitals, including their own. The animation will change depending on whether the target is male or female. Cue will use either ClockwiseSilver's plugins or its own animations.
 
-2) `Mouth`: Can be activated when the character's head is close to male genitals. This is not used for kissing, see `Can kiss` below.
+2) `Mouth`: Can be activated when the character's head is close to male genitals. This is not used for kissing, see `Can kiss` below. Cue uses ClockwiseSilver's plugins for this animation.
 
 3) `Thrust`: The behaviour depends on whether the character is male or female and if there's some body part close to their genitals. In general, females can always activate this option, but males will only allow it during penetration. Will play either a frottage or thrust animation.
 
-4) `Can kiss`: Cue will randomly start and stop the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss. Useful for positioning heads close without having them kiss.
+4) `Can kiss`: Cue will randomly start and stop the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss. Useful for positioning heads close without having them kiss. Uses ClockwiseSilver's plugins.
 
 5) `Strapon`: Available for females. It uses the builtin object from VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations.
 
@@ -48,6 +48,9 @@ Characters can be excited, angry or tired. Interacting with them will change the
 ### Excitement
 Cue has a complex system to raise or lower the excited mood depending on interactions. Excitement can rise when a character is being touched, when the various animations are running or when other characters are being excited. When excitement reaches its maximum, a climax animation is played and the tired mood temporarily increases.
 
+### Breathing
+Cue relies on MacGruber's Life plugin for breathing and climax sounds. Most personalities will use the `Candy Nose` dataset for low excitement and will switch to `Original` as it goes up. Breathing intensity goes up with excitement.
+
 ### Body temperature
 Body temperature will rise along with excitement. Cue takes over several parameters to control the character's appearance:
 
@@ -58,7 +61,7 @@ Body temperature will rise along with excitement. Cue takes over several paramet
 These can be turned off in the options. They don't always work well with some skin colours and hair items.
 
 ### Gaze
-Characters will look at each other or at body parts, depending on what's going on in the scene. Their personality can make it so they will avoid looking at certain things. Grabbing a character's head will make it look at the player, which might anger them depending on their personality.
+Characters will look at each other or at body parts, depending on what's going on in the scene. Their personality can make it so they will avoid looking at certain things. Grabbing a character's head will make it look at the player, which might anger them depending on their personality. Cue relies on MacGruber's Gaze plugin to move the head.
 
 ### Hand linking
 Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It can be turned off in the options.
