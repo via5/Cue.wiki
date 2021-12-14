@@ -65,14 +65,15 @@ Cue will automatically link hands with body parts when they get close enough. Fo
 
 When a hand is linked to a bod part, it can make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
 
+## Settings
 
-## Character settings
+### Character settings
 <a href="https://user-images.githubusercontent.com/65577279/146070032-473bdfff-63e0-4916-b420-44120c4b46a5.png"><img src="https://user-images.githubusercontent.com/65577279/146070032-473bdfff-63e0-4916-b420-44120c4b46a5.png" width="200" align="right"></a>
 
 In the Plugin UI, each Person atom in the scene will have its own tab at the top. These settings are remembered between reloads. It contains three options:
-1) Personality
-2) Voice pitch
-3) Traits (unused for now)
+- Personality
+- Voice pitch
+- Traits (unused for now)
 
 There are currently five personalities:
 1) Standard: a happy, vanilla character.
@@ -80,6 +81,15 @@ There are currently five personalities:
 3) Quirky: like standard, but with some different facial expressions.
 4) Shy: like standard, but with less smiling.
 5) Bored: a mostly unresponsive character who doesn't care much about what's happening.
+
+### Options
+<a href="https://user-images.githubusercontent.com/65577279/146070219-124eb441-6d83-45f4-8f33-8dfde831035e.png"><img src="https://user-images.githubusercontent.com/65577279/146070219-124eb441-6d83-45f4-8f33-8dfde831035e.png" width="200" align="right"></a>
+
+- `Mute sfx`: Mutes sound effects during hand animations.
+- `Skin color` and `Skin gloss`: Whether skin color and gloss change depending on body temperature. May not work well for darker skin colors.
+- `Loose hair`: Whether the rigidity rolloff and cling settings of hair items change depending on body temperature. May not work well for some hair items.
+- `Hand linking`: Whether automatic hand linking is enabled. Can be annoying.
+- `Dev mode`: Enables a bunch of tabs with technical information.
 
 
 ## Licences
