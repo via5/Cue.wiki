@@ -1,11 +1,21 @@
+## Intro
+Cue is a large plugin with two main purposes: 
+1) Make characters react to things: It has moods, excitement, breathing, body temperature and a gaze system.
+2) Reduce the number of interactions with the UI: It will show a menu attached to a VR hand with actions, usable with one hand. 
+
+Cue is meant to be retrofitted in already existing scenes: add the plugin preset to all characters and add Cue itself on one character. It will take care of the rest. Characters will immediately have an idle animation, will be looking around at interesting things and will react to touch.
+
+
 ## Dependencies
 1) [MacGruber's Life 13](https://hub.virtamate.com/resources/life.165/).
+
 
 ## Getting started
 1) On each person in the scene, load the **plugin preset** `via5-cue-support` from `via5.Cue.1`.
 2) Pick _one_ person in the scene and add the Cue plugin from `via5.Cue.1/Cue.cslist`.
 3) The Cue plugin must only be added once in a scene.
-4) If Person atoms are added, removed or renamed, Cue must be reloaded.
+4) If Person atoms are added, removed or renamed, Cue must be reloaded. It will remember its settings.
+
 
 ## User interface
 
@@ -66,7 +76,7 @@ Characters will look at each other or at body parts, depending on what's going o
 ### Hand linking
 Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It can be turned off in the options.
 
-When a hand is linked to a bod part, it can make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
+When a hand is linked to a body part, it can make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
 
 ## Settings
 
