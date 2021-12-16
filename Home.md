@@ -96,8 +96,9 @@ There are currently five personalities:
 5) Bored: a mostly unresponsive character who doesn't care much about what's happening.
 
 ### Options
-<a href="https://user-images.githubusercontent.com/65577279/146070219-124eb441-6d83-45f4-8f33-8dfde831035e.png"><img src="https://user-images.githubusercontent.com/65577279/146070219-124eb441-6d83-45f4-8f33-8dfde831035e.png" width="200" align="right"></a>
+<a href="https://user-images.githubusercontent.com/65577279/146447153-aaf0b63f-4438-4930-9ff3-b114e7b1d966.png"><img src="https://user-images.githubusercontent.com/65577279/146447153-aaf0b63f-4438-4930-9ff3-b114e7b1d966.png" width="200" align="right"></a>
 
+- `Global excitement speed`: Changes how fast the excitement goes up for all characters in the scene.
 - `Mute sfx`: Mutes sound effects during hand animations.
 - `Skin color` and `Skin gloss`: Whether skin color and gloss change depending on body temperature. May not work well for darker skin colors.
 - `Loose hair`: Whether the rigidity rolloff and cling settings of hair items change depending on body temperature. May not work well for some hair items.
