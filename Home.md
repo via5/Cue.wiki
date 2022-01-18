@@ -8,6 +8,7 @@ Cue is meant to be retrofitted in already existing scenes: add the plugin preset
 
 ## Dependencies
 1) [MacGruber's Life 13](https://hub.virtamate.com/resources/life.165/).
+1) [hazmhox's VAMMoan 11](https://hub.virtamate.com/resources/vammoan.3134/).
 
 
 ## Getting started
@@ -27,7 +28,7 @@ A HUD will appear on top of the screen. It's always on top and can get in the wa
 The menu is designed to be used with one hand.
 
 1) Switch to Play mode. The menu will not appear in Edit mode.
-2) Touch any of the A/B/Y/Z buttons to show the menu on the hand. Don't press the button.
+2) Touch any of the A/B/Y/Z buttons and _wait half a second_ to show the menu on the hand. Don't press the button.
 3) While the menu is visible, press the trigger button and hold it halfway down to pin the menu open. As long as the trigger button is pressed halfway, the menu will stay visible.
 4) The joystick can then be used to navigate the menu. Left/right changes the selected character, up/down changes the selected option in the menu.
 5) Pressing the trigger fully will activate the selected option in the menu.
@@ -59,7 +60,7 @@ Characters can be excited, angry or tired. Interacting with them will change the
 Cue has a complex system to raise or lower the excited mood depending on interactions. Excitement can rise when a character is being touched, when the various animations are running or when other characters are being excited. When excitement reaches its maximum, a climax animation is played and the tired mood temporarily increases.
 
 ### Breathing
-Cue relies on MacGruber's Life plugin for breathing and climax sounds. Most personalities will use the `Candy Nose` dataset for low excitement and will switch to `Original` as it goes up. Breathing intensity goes up with excitement.
+Cue relies on hazmhox's VAMMoan plugin for breathing and climax sounds. The voice and pitch can be changed in the Cue options or in VAMMoan. Breathing intensity goes up with excitement.
 
 ### Body temperature
 Body temperature will rise along with excitement. Cue takes over several parameters to control the character's appearance:
@@ -81,10 +82,11 @@ When a hand is linked to a body part, it can make it impossible to grab the hand
 ## Settings
 
 ### Character settings
-<a href="https://user-images.githubusercontent.com/65577279/146070032-473bdfff-63e0-4916-b420-44120c4b46a5.png"><img src="https://user-images.githubusercontent.com/65577279/146070032-473bdfff-63e0-4916-b420-44120c4b46a5.png" width="200" align="right"></a>
+<a href="https://user-images.githubusercontent.com/65577279/149850481-7d154613-7b60-4efc-a561-a6533d361535.png"><img src="https://user-images.githubusercontent.com/65577279/149850481-7d154613-7b60-4efc-a561-a6533d361535.png" width="200" align="right"></a>
 
 In the Plugin UI, each Person atom in the scene will have its own tab at the top. These settings are remembered between reloads. It contains three options:
 - Personality
+- Voice
 - Voice pitch
 - Traits (unused for now)
 
@@ -95,16 +97,28 @@ There are currently five personalities:
 4) Shy: like standard, but with less smiling.
 5) Bored: a mostly unresponsive character who doesn't care much about what's happening.
 
+The `Voice` and `Voice pitch` options are equivalent to VAMMoan's options. They are for convenience only.
+
+
 ### Options
-<a href="https://user-images.githubusercontent.com/65577279/146447153-aaf0b63f-4438-4930-9ff3-b114e7b1d966.png"><img src="https://user-images.githubusercontent.com/65577279/146447153-aaf0b63f-4438-4930-9ff3-b114e7b1d966.png" width="200" align="right"></a>
+
+#### Main
+<a href="https://user-images.githubusercontent.com/65577279/149850484-63559b8e-6aaa-4b3d-a885-8e581fd668ba.png"><img src="https://user-images.githubusercontent.com/65577279/149850484-63559b8e-6aaa-4b3d-a885-8e581fd668ba.png" width="200" align="right"></a>
 
 - `Global excitement speed`: Changes how fast the excitement goes up for all characters in the scene.
-- `Mute sfx`: Mutes sound effects during hand animations.
+- `Play sfx`: Plays sound effects during hand animations.
 - `Skin color` and `Skin gloss`: Whether skin color and gloss change depending on body temperature. May not work well for darker skin colors.
 - `Loose hair`: Whether the rigidity rolloff and cling settings of hair items change depending on body temperature. May not work well for some hair items.
 - `Hand linking`: Whether automatic hand linking is enabled. Can be annoying.
 - `Dev mode`: Enables a bunch of tabs with technical information.
+- `Export options` and `Import options`: Allows for importing options in other scenes, especially the custom menu buttons.
 
+#### Menu
+<a href="https://user-images.githubusercontent.com/65577279/149850757-87bee348-aea1-4408-9c1c-e66c61154ff3.png"><img src="https://user-images.githubusercontent.com/65577279/149850757-87bee348-aea1-4408-9c1c-e66c61154ff3.png" width="200" align="right"></a>
+
+- `Left hand menu` and `Right hand menu`: Whether the VR menu is enabled on the given hand.
+- `Menu delay`: Delay in seconds before showing the VR menu, to avoid inadvertently showing the menu when touching the buttons.
+- `Add button`: Adds custom buttons to the VR and desktop menus. Each button has a caption and a standard trigger. `X` deletes the button.
 
 ## Licences
 Cue is released under [Creative Commons Zero](https://creativecommons.org/share-your-work/public-domain/cc0). This project is in the public domain.
