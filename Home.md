@@ -1,22 +1,23 @@
 ## Intro
-Cue is a large plugin with two main purposes: 
-1) Make characters react to things: It has moods, excitement, breathing, body temperature and a gaze system.
-2) Reduce the number of interactions with the UI: It will show a menu attached to a VR hand with actions, usable with one hand. 
+Cue is a large plugin with two main purposes:
+
+1. Make characters react to things: It has moods, excitement, breathing, body temperature and a gaze system.
+2. Reduce the number of interactions with the UI: It will show a menu attached to a VR hand with actions, usable with one hand.
 
 Cue is meant to be retrofitted in already existing scenes: add the plugin preset to all characters and add Cue itself on one character. It will take care of the rest. Characters will immediately have an idle animation, will be looking around at interesting things and will react to touch.
 
-
 ## Dependencies
-1) [MacGruber's Life 13](https://hub.virtamate.com/resources/life.165/).
-1) [hazmhox's VAMMoan 11](https://hub.virtamate.com/resources/vammoan.3134/).
+- [MacGruber's Life 13](https://hub.virtamate.com/resources/life.165/).
+- [hazmhox's VAMMoan 11](https://hub.virtamate.com/resources/vammoan.3134/).
+- [ToumeiHitsuji's DiviningRod](https://hub.virtamate.com/resources/diviningrod.8992/)
 
+Getting started
+1. On each person in the scene, load the **Plugin PRESET** `via5-cue-support` from `via5.Cue.3`. Note that this is a Plugin Preset, not a plugin.
+2. Pick one person in the scene and add the Cue plugin from `via5.Cue.3/Cue.cslist`.
+3. The Cue plugin must only be added once in a scene.
+4. If Person atoms are added, removed or renamed, Cue must be reloaded. It will remember its settings.
 
-## Getting started
-1) On each person in the scene, load the **plugin preset** `via5-cue-support` from `via5.Cue.1`.
-2) Pick _one_ person in the scene and add the Cue plugin from `via5.Cue.1/Cue.cslist`.
-3) The Cue plugin must only be added once in a scene.
-4) If Person atoms are added, removed or renamed, Cue must be reloaded. It will remember its settings.
-
+For existing scenes, the preset can be reloaded on each atom (use merge load to avoid losing other plugins), or the new dependencies can be added manually. It might be easier to just remove all the plugins from an atom and reload the preset instead.
 
 ## User interface
 
@@ -24,34 +25,29 @@ Cue is meant to be retrofitted in already existing scenes: add the plugin preset
 A HUD will appear on top of the screen. It's always on top and can get in the way. Disabling Cue will hide it.
 
 ### In VR
-<a href="https://user-images.githubusercontent.com/65577279/145715014-a7226659-530a-4cbd-8ab4-3015933eacc5.png"><img src="https://user-images.githubusercontent.com/65577279/145715014-a7226659-530a-4cbd-8ab4-3015933eacc5.png" width="200" align="right"></a>
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/vr-menu.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/vr-menu.png" width="200" align="right"></a>
 The menu is designed to be used with one hand.
 
-1) Switch to Play mode. The menu will not appear in Edit mode.
-2) Touch any of the A/B/Y/Z buttons and _wait half a second_ to show the menu on the hand. Don't press the button.
-3) While the menu is visible, press the trigger button and hold it halfway down to pin the menu open. As long as the trigger button is pressed halfway, the menu will stay visible.
-4) The joystick can then be used to navigate the menu. Left/right changes the selected character, up/down changes the selected option in the menu.
-5) Pressing the trigger fully will activate the selected option in the menu.
-
+1. Switch to Play mode. The menu will not appear in Edit mode.
+2. Touch any of the A/B/Y/Z buttons and _wait half a second_ to show the menu on the hand. Don't press the button.
+3. While the menu is visible, press the trigger button and hold it halfway down to pin the menu open. As long as the trigger button is pressed halfway, the menu will stay visible.
+4. The joystick can then be used to navigate the menu. Left/right changes the selected character, up/down changes the selected option in the menu.
+5. Pressing the trigger fully will activate the selected option in the menu.
 
 ## Features
 
 ### Menu actions
-Some of these actions will try to find the closest target that makes sense. These options may not activate after clicking them if Cue cannot find a good target. Body parts must be aligned and set up correctly for the proper animation to play, **Cue won't move them by itself.**
+Some of these actions will try to find the closest target that makes sense. These options may not activate after clicking them if Cue cannot find a good target. Body parts must be aligned and set up correctly for the proper animation to play, Cue won't move them by itself.
 
-1) `Hand`: Can be activated when either of the character's hands are close to genitals, including their own. The animation will change depending on whether the target is male or female. Cue will use either ClockwiseSilver's plugins or its own animations.
+The Hand and Head actions will be triggered automatically when body parts are moved close enough. This can be disabled in the options.
 
-2) `Mouth`: Can be activated when the character's head is close to male genitals. This is not used for kissing, see `Can kiss` below. Cue uses ClockwiseSilver's plugins for this animation.
+- `Hand`: Can be activated when either of the character's hands are close to genitals, including their own. The animation will change depending on whether the target is male or female. Cue will use either ClockwiseSilver's HJ plugin or its own animations.
+- `Head`: Can be activated when the character's head is close to male genitals. This is not used for kissing, see `Can kiss` below. Cue uses ClockwiseSilver's BJ plugin for this animation.
+- `Thrust`: Can be activated if the character is either penetrating or is being penetrated by another character. If there is no clear penetration, the action won't start.
+- `Trib` Like Thrust, but will always start. Cue will still attempt to find a target person by looking at what's close to the genitals, but will start regardless.
+- `Can kiss`: Cue will randomly start and stop the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss. Useful for positioning heads close without having them kiss. Uses ClockwiseSilver's plugins.
+    `Move player`: When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`. Make sure the option is **unchecked** if the player is involved in animations.
 
-3) `Thrust`: The behaviour depends on whether the character is male or female and if there's some body part close to their genitals. In general, females can always activate this option, but males will only allow it during penetration. Will play either a frottage or thrust animation.
-
-4) `Can kiss`: Cue will randomly start and stop the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss. Useful for positioning heads close without having them kiss. Uses ClockwiseSilver's plugins.
-
-5) `Strapon`: Available for females. It uses the builtin object from VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations.
-
-6) The next two buttons are used to undress characters. It uses the included `ClothingManager` plugin, which is in a poor state at the moment and has no documentation. It only supports a few builtin clothes out of the box. That plugin can be disabled safely if it gets in the way.
-
-7) `Move player`: When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`. Make sure the option is _unchecked_ if the player is involved in animations.
 
 ### Moods
 Characters can be excited, angry or tired. Interacting with them will change the various moods depending on their personality. The character's current mood will affect their facial expressions.
