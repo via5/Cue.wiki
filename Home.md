@@ -80,7 +80,7 @@ Custom targets can be added to a scene so that characters will look at them.
 2. Change its name so it starts with `cue.gaze`. Multiple targets could be named `cue.gaze1`, `cue.gaze2`, etc., as long as the name starts with `cue.gaze`.
 3. Select the `UIText` atom and write three lines of text:
     1. The first line can either contain the name of a Person atom or the text `all`. If the text is the name of a Person atom, only this atom will look at this target. If the text is `all`, all characters will look at it.
-    2. The second line must be a decimal number for the _weight_ of the target. A value of `1.0` should make characters look at the target once in a while if they're not busy. Higher values increase the chances of characters looking at this target. For example, a value of `10.0` should make it so that characters will pretty much always look at it.
+    2. The second line must be a decimal number for the _weight_ of the target. A value of `1.0` should make characters look at the target once in a while if they're not busy. Higher values increase the chances of characters looking at this target. For example, a value of `100.0` should make it so that characters will pretty much always look at it.
     3. The third line can be `exclusive` or empty. If the text is `exclusive`, Cue will disable all other default targets and characters will only look at this atom. If there are multiple exclusive, custom targets, characters will pick one at random based on their weight.
 4. Set the `Image Alpha` and `Text Alpha` settings to `0` to hide the atom in the scene.
 
