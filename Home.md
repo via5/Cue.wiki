@@ -135,6 +135,7 @@ This controls whether Cue's animations are played for events and allows for sett
 - `Strapon physical`: Treats strapons the same as genitals instead of limiting their impact on excitement.
 - `Ignore camera`: When enabled, characters will never look at the camera.
 - `Dev mode`: Enables a bunch of tabs with technical information.
+- `Export options` and `Import options`: Allows for importing options in other scenes, especially the custom menu buttons.
 
 #### Integration
 <a href="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-integration.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-integration.png" width="200" align="right"></a>
@@ -168,20 +169,32 @@ When the `Finish` button is clicked, there's an initial delay during which every
     - `Trigger`: Custom events when Finishing starts. Events are fired as soon as the button is clicked.
 
 #### Effects
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-effects.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-effects.png" width="200" align="right"></a>
+Controls various visual effects on characters.
 
-- `Play sfx`: Plays sound effects during hand animations.
 - `Skin color` and `Skin gloss`: Whether skin color and gloss change depending on body temperature. May not work well for darker skin colors.
 - `Loose hair`: Whether the rigidity rolloff and cling settings of hair items change depending on body temperature. May not work well for some hair items.
 
-- `Dev mode`: Enables a bunch of tabs with technical information.
-- `Export options` and `Import options`: Allows for importing options in other scenes, especially the custom menu buttons.
+<br><br>
+
+#### Sound
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-sound.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-sound.png" width="200" align="right"></a>
+
+- `Play HJ sounds`: Whether sounds are played during the Hand event.
+- `Play BJ sounds`: Whether sounds are played during the Head event.
+- `Play kissing sounds`: Whether sounds are played during kissing.
+- `Mute possessed atom`: Whether the possessed atom should be muted.
+
+<br><br><br>
 
 #### Menu
-<a href="https://user-images.githubusercontent.com/65577279/149850757-87bee348-aea1-4408-9c1c-e66c61154ff3.png"><img src="https://user-images.githubusercontent.com/65577279/149850757-87bee348-aea1-4408-9c1c-e66c61154ff3.png" width="200" align="right"></a>
+<a href="https://github.com/via5/Cue/blob/master/doc/script-ui-options-menu.png"><img src="https://github.com/via5/Cue/blob/master/doc/script-ui-options-menu.png" width="200" align="right"></a>
 
 - `Left hand menu` and `Right hand menu`: Whether the VR menu is enabled on the given hand.
 - `Menu delay`: Delay in seconds before showing the VR menu, to avoid inadvertently showing the menu when touching the buttons.
 - `Add button`: Adds custom buttons to the VR and desktop menus. Each button has a caption and a standard trigger. `X` deletes the button.
+
+<br><br><br><br>
 
 ## Licences
 Cue is released under [Creative Commons Zero](https://creativecommons.org/share-your-work/public-domain/cc0). This project is in the public domain.
