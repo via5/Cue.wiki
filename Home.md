@@ -121,16 +121,58 @@ If checked, the character will have a strapon. It uses the builtin dildo object 
 <a href="https://github.com/via5/Cue/blob/master/doc/script-ui-animations.png"><img src="https://github.com/via5/Cue/blob/master/doc/script-ui-animations.png" width="200" align="right"></a>
 This controls whether Cue's animations are played for events and allows for setting start/end actions for these events. For example, to replace the Thrust animation, `Play animation` should be unchecked and actions should be added to start and end a custom animation.
 
+<br><br><br><br><br>
+
 ### Options
 
 #### Main
-<a href="https://user-images.githubusercontent.com/65577279/149850484-63559b8e-6aaa-4b3d-a885-8e581fd668ba.png"><img src="https://user-images.githubusercontent.com/65577279/149850484-63559b8e-6aaa-4b3d-a885-8e581fd668ba.png" width="200" align="right"></a>
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-main.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-main.png" width="200" align="right"></a>
 
 - `Global excitement speed`: Changes how fast the excitement goes up for all characters in the scene.
+- `Auto hands` and `Auto head`: Whether to start events automatically when a hand or head is close to genitals.
+- `Hand linking`: Whether automatic hand linking is enabled. Can be annoying.
+- `Choking`: Whether characters stop breathing when their neck is grabbed. This is simulated and playful, no characters are harmed by this feature.
+- `Strapon physical`: Treats strapons the same as genitals instead of limiting their impact on excitement.
+- `Ignore camera`: When enabled, characters will never look at the camera.
+- `Dev mode`: Enables a bunch of tabs with technical information.
+
+#### Integration
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-integration.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-integration.png" width="200" align="right"></a>
+
+- `Auto left hand` and `Auto right hand`: Whether Cue automatically toggles these options in Divining Rod when the appropriate HJ event is started. Divining Rod and ClockwiseSilver's HJ plugin don't always play nice together and so these options can be turned off.
+
+<br><br><br><br><br><br><br>
+
+#### Finish
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-finish.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui-options-finish.png" width="200" align="right"></a>
+Controls what happens when the `Finish` button is clicked. Normally, all characters involved with the player will climax (except for some personalities like _Sleeping_) and all events will then stop.
+
+When the `Finish` button is clicked, there's an initial delay during which everything continues normally. After this delay, all characters involved with the player will have their excitement value rise to 100% over a short time and will then climax. At that point, all events are stopped.
+
+- `Initial delay`: Nothing will happen during this time, it's like a countdown.
+- `Time to orgasm`: Time during which excitement will ramp up to 100% and then climax.
+- `Look at player`:
+    - `Do nothing`: Characters will not prioritize looking at the player.
+    - `Look at player if involved`: Involved characters will instantly look at the player.
+    - `Everybody look at player`: All characters in the scene will instantly look at the player.
+    - `Use personality`: Involved characters will instantly look at the player unless their personality forbids it (like _Sleeping_).
+- `Orgasms`:
+    - `Do nothing`: Characters will not climax.
+    - `Force orgasm if involved with player`: Involved characters will orgasm after `Time to orgasm` has elapsed.
+    - `Force orgasm for everybody`: All characters will orgasm after `Time to orgasm` has elapsed.
+    - `Use personality`: Involved characters will orgasm after `Time to orgasm` has elapsed unless their personality forbids it (like _Sleeping_ or _Bored_).
+- `Events`:
+    - `Do nothing`: Events will continue running.
+    - `Stop events if involved with player`: Involved characters will have all their events stopped.
+    - `Stop events for everybody`: All characters will have their events stopped.
+    - `Trigger`: Custom events when Finishing starts. Events are fired as soon as the button is clicked.
+
+#### Effects
+
 - `Play sfx`: Plays sound effects during hand animations.
 - `Skin color` and `Skin gloss`: Whether skin color and gloss change depending on body temperature. May not work well for darker skin colors.
 - `Loose hair`: Whether the rigidity rolloff and cling settings of hair items change depending on body temperature. May not work well for some hair items.
-- `Hand linking`: Whether automatic hand linking is enabled. Can be annoying.
+
 - `Dev mode`: Enables a bunch of tabs with technical information.
 - `Export options` and `Import options`: Allows for importing options in other scenes, especially the custom menu buttons.
 
