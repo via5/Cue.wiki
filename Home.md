@@ -85,32 +85,41 @@ Custom targets can be added to a scene so that characters will look at them.
 4. Set the `Image Alpha` and `Text Alpha` settings to `0` to hide the atom in the scene.
 
 ### Hand linking
-Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It can be turned off in the options.
-
-When a hand is linked to a body part, it can make it impossible to grab the hand again in Play Mode because VaM prioritizes controllers that are `On` over `Parent Link` if more than one controller is close. The hand can always be moved in Edit Mode.
+Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will link the hand to the head. It's not perfect and it can sometimes be annoying. It can be turned off in the options. Cue does not use VaM's Parent Link for this, it has its own implementation.
 
 ## Settings
 
 ### Character settings
-<a href="https://user-images.githubusercontent.com/65577279/149850481-7d154613-7b60-4efc-a561-a6533d361535.png"><img src="https://user-images.githubusercontent.com/65577279/149850481-7d154613-7b60-4efc-a561-a6533d361535.png" width="200" align="right"></a>
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/script-ui.png" width="200" align="right"></a>
 
-In the Plugin UI, each Person atom in the scene will have its own tab at the top. These settings are remembered between reloads. It contains three options:
-- Personality
-- Voice
-- Voice pitch
-- Traits (unused for now)
+In the Plugin UI, each Person atom in the scene will have its own tab at the top. These settings are remembered between reloads.
 
-There are currently five personalities:
-1) Standard: a happy, vanilla character.
-2) Tsundere: a character who initially doesn't like the player, but eventually warms up as excitement goes up.
-3) Quirky: like standard, but with some different facial expressions.
-4) Shy: like standard, but with less smiling.
-5) Bored: a mostly unresponsive character who doesn't care much about what's happening.
+#### Personality
+There are currently eight personalities:
 
-The `Voice` and `Voice pitch` options are equivalent to VAMMoan's options. They are for convenience only.
+- Angry: tends to have angry expressions.
+- Annoyed: tends to have slightly angry expressions.
+- Bored: a mostly unresponsive character who doesn't care much about what's happening.
+- Quirky: like standard, but with some different facial expressions like corner smiles.
+- Shy: like standard, but with less smiling. Tends to avoid the player's gaze.
+- Sleeping: eyes closed, expressionless, all joints off (unless _Load pose_ is unchecked).
+- Standard: a happy, vanilla character.
+- Tsundere: a character who initially doesn't like the player, but eventually warms up as excitement goes up.
 
-`Strapon`: Available for females. It uses the builtin dildo object from VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations.
+The _Load pose_ checkbox controls whether joints are affected by the personality. If checked, all personalities except _Sleeping_ will set `Key Joints: Control All` when loaded, and _Sleeping_ will turn all joints off.
 
+#### Max excitement
+The character's excitement will never rise above this value. If the value is less than `100%`, the character will never orgasm.
+
+#### Traits
+Unused for now.
+
+#### Strapon
+If checked, the character will have a strapon. It uses the builtin dildo object from VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations. If the `Strapon physical` option is set the main options, the strapon will be treated the same as genitals for excitement.
+
+### Character animations
+<a href="https://github.com/via5/Cue/blob/master/doc/script-ui-animations.png"><img src="https://github.com/via5/Cue/blob/master/doc/script-ui-animations.png" width="200" align="right"></a>
+This controls whether Cue's animations are played for events and allows for setting start/end actions for these events. For example, to replace the Thrust animation, `Play animation` should be unchecked and actions should be added to start and end a custom animation.
 
 ### Options
 
