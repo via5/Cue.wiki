@@ -46,29 +46,43 @@ The Hand and Head actions will be triggered automatically when body parts are mo
 - `Thrust`: Can be activated if the character is either penetrating or is being penetrated by another character. If there is no clear penetration, the action won't start.
 - `Trib` Like Thrust, but will always start. Cue will still attempt to find a target person by looking at what's close to the genitals, but will start regardless.
 - `Can kiss`: Cue will randomly start and stop the kissing animation between two characters when they're close enough. The `Can kiss` option can be disabled on a character to make sure they never kiss. Useful for positioning heads close without having them kiss. Uses ClockwiseSilver's plugins.
-    `Move player`: When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`. Make sure the option is **unchecked** if the player is involved in animations.
+- `Move player`: When an atom is possessed, Cue treats it as the player. The `Move player` option is then always available at the bottom of the menus for convenience. It sets most joints to `Off` so the atom moves with the camera. Unchecking the option is equivalent to `Key Joints: Control All`. Make sure the option is **unchecked** if the player is involved in animations.
 
 
 ### Moods
-Characters can be excited, angry or tired. Interacting with them will change the various moods depending on their personality. The character's current mood will affect their facial expressions.
+Characters can be happy, excited, angry, surprised or tired. Interacting with them will change the various moods depending on their personality. The character's current mood will affect their facial expressions.
 
 ### Excitement
 Cue has a complex system to raise or lower the excited mood depending on interactions. Excitement can rise when a character is being touched, when the various animations are running or when other characters are being excited. When excitement reaches its maximum, a climax animation is played and the tired mood temporarily increases.
 
+There is some collision detection between body parts and excitement will rise automatically if something rubs against genitals fast enough.
+
 ### Breathing
-Cue relies on hazmhox's VAMMoan plugin for breathing and climax sounds. The voice and pitch can be changed in the Cue options or in VAMMoan. Breathing intensity goes up with excitement.
+Cue relies on hazmhox's VAMMoan plugin for breathing and climax sounds. Breathing intensity goes up with excitement. If a character's neck is being grabbed, it won't be able to breathe, changing skin colour and affecting voice and expressions.
 
 ### Body temperature
 Body temperature will rise along with excitement. Cue takes over several parameters to control the character's appearance:
 
-1) `Skin Color` in `Skin Materials 1`.
-2) `Gloss` in `Skin Materials 2`.
-3) `Style Rigidity Rolloff` and `Style Cling` for all hair items.
+- `Skin Color` in `Skin Materials 1`.
+- `Gloss` in `Skin Materials 2`.
+- `Style Rigidity Rolloff` and `Style Cling` for all hair items.
 
 These can be turned off in the options. They don't always work well with some skin colours and hair items.
 
 ### Gaze
 Characters will look at each other or at body parts, depending on what's going on in the scene. Their personality can make it so they will avoid looking at certain things. Grabbing a character's head will make it look at the player, which might anger them depending on their personality. Cue relies on MacGruber's Gaze plugin to move the head.
+
+#### Custom targets ####
+<a href="https://raw.githubusercontent.com/via5/Cue/master/doc/custom-target.png"><img src="https://raw.githubusercontent.com/via5/Cue/master/doc/custom-target.png" width="400" align="right"></a>
+Custom targets can be added to a scene so that characters will look at them.
+
+1. Add a new `UIText` atom, from the `Misc` section.
+2. Change its name so it starts with `cue.gaze`. Multiple targets could be named `cue.gaze1`, `cue.gaze2`, etc., as long as the name starts with `cue.gaze`.
+3. Select the `UIText` atom and write three lines of text:
+    1. The first line can either contain the name of a Person atom or the text `all`. If the text is the name of a Person atom, only this atom will look at this target. If the text is `all`, all characters will look at it.
+    2. The second line must be a decimal number for the _weight_ of the target. A value of `1.0` should make characters look at the target once in a while if they're not busy. Higher values increase the chances of characters looking at this target. For example, a value of `10.0` should make it so that characters will pretty much always look at it.
+    3. The third line can be `exclusive` or empty. If the text is `exclusive`, Cue will disable all other default targets and characters will only look at this atom. If there are multiple exclusive, custom targets, characters will pick one at random based on their weight.
+4. Set the `Image Alpha` and `Text Alpha` settings to `0` to hide the atom in the scene.
 
 ### Hand linking
 Cue will automatically link hands with body parts when they get close enough. For example, moving a character's hand close to their head will set the hand to `Parent Link` and link it to the head. It's not perfect and it can sometimes be annoying. It can be turned off in the options.
@@ -94,6 +108,8 @@ There are currently five personalities:
 5) Bored: a mostly unresponsive character who doesn't care much about what's happening.
 
 The `Voice` and `Voice pitch` options are equivalent to VAMMoan's options. They are for convenience only.
+
+`Strapon`: Available for females. It uses the builtin dildo object from VaM but also supports AmineKunai's clothing item. While the option is active, Cue will treat the character as male for some animations.
 
 
 ### Options
